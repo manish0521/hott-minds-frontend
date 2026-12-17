@@ -13,7 +13,7 @@ const ICON_CLASS: Record<TickerVariant, string> = {
   blaze: "text-ink/75",
 };
 
-/** Scrolling strip of short facts. Pauses on hover; stops for reduced motion. */
+/** Scrolling strip of short facts. Pauses on hover; scrolls at a third of the speed for reduced motion. */
 export default function Ticker({
   items,
   variant = "ink",

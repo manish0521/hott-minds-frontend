@@ -195,9 +195,10 @@ summary:focus-visible {
   animation-play-state: paused;
 }
 
+/* Reduce motion slows the strip to a third of its speed instead of stopping it. Hover still pauses it. */
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
-    animation: none;
+    animation-duration: 108s;
   }
 }
 
