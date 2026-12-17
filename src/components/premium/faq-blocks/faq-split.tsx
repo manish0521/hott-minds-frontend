@@ -1,8 +1,9 @@
 "use client";
 
 import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { ButtonLink } from "@/components/motion/button";
+import { useHydratedReducedMotion } from "@/lib/hooks/use-hydrated-reduced-motion";
 import { cn } from "@/lib/utils";
 import type { FaqItem } from "./faq-data";
 import { FaqDisclosureList } from "./faq-disclosure-list";
@@ -44,21 +45,25 @@ export function FaqSplit({
   id,
   className,
 }: FaqSplitProps) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
 
   return (
     <section
       id={id}
-      className={cn("bg-background text-foreground w-full px-4 py-16 sm:px-8 sm:py-24", className)}
+      className={cn("bg-background text-foreground w-full py-20 lg:py-24", className)}
     >
       <motion.div
         initial={reduce ? false : "hidden"}
+        animate={reduce ? "show" : undefined}
         whileInView="show"
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: 0.12 }}
         variants={FAQ_LOAD_CONTAINER}
-        className="mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16"
+        className="mx-auto grid w-full max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8"
       >
-        <motion.div variants={FAQ_LOAD_ITEM} className="lg:sticky lg:top-24 lg:self-start">
+        <motion.div
+          variants={FAQ_LOAD_ITEM}
+          className="lg:sticky lg:top-24 lg:col-span-5 lg:self-start"
+        >
           <p className="text-highlight text-xs font-semibold tracking-[0.2em] uppercase">
             {eyebrow}
           </p>
@@ -100,7 +105,7 @@ export function FaqSplit({
           ) : null}
         </motion.div>
 
-        <motion.div variants={FAQ_LOAD_ITEM}>
+        <motion.div variants={FAQ_LOAD_ITEM} className="lg:col-span-7">
           <FaqDisclosureList items={items} defaultValue={items[0]?.id} numbered loadDelay={0.18} />
         </motion.div>
       </motion.div>

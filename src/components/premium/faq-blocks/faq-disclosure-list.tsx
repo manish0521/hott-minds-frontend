@@ -1,10 +1,11 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useId, useState } from "react";
 import { Button } from "@/components/motion/button";
 import { EASE_OUT_CSS, SPRING_LAYOUT } from "@/lib/ease";
+import { useHydratedReducedMotion } from "@/lib/hooks/use-hydrated-reduced-motion";
 import { cn } from "@/lib/utils";
 import type { FaqItem } from "./faq-data";
 import { FAQ_LOAD_ITEM, faqListContainer } from "./faq-motion";
@@ -26,7 +27,7 @@ export function FaqDisclosureList({
   loadDelay = 0.12,
   className,
 }: FaqDisclosureListProps) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
   const baseId = useId();
   const [openId, setOpenId] = useState<string | null>(defaultValue);
 

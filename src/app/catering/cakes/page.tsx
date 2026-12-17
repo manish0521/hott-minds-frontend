@@ -38,7 +38,6 @@ export default function CakesPage() {
             <ButtonLink
               href={getSmsLink(`Hi ${COMPANY.name}! I'd like to order a cake: `)}
               size="lg"
-              className="font-semibold"
             >
               <MessageSquareText aria-hidden className="size-4" />
               Text to order a cake
@@ -59,50 +58,60 @@ export default function CakesPage() {
         }}
       />
 
-      <section id="cake-menu" aria-labelledby="cake-menu-heading" className="scroll-mt-24">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+      <section
+        id="cake-menu"
+        aria-labelledby="cake-menu-heading"
+        className="bg-bone-2 scroll-mt-24 border-b"
+      >
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-26">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <Eyebrow>The cake menu</Eyebrow>
               <h2
                 id="cake-menu-heading"
-                className="font-display mt-4 text-5xl leading-[0.9] uppercase sm:text-6xl"
+                className="font-display mt-3 text-4xl leading-[0.92] uppercase sm:text-6xl"
               >
                 Baked whole. Sliced at your party.
               </h2>
             </div>
-            <p className="text-muted-foreground lg:col-span-5">
+            <p className="text-muted-foreground text-sm leading-6 sm:text-base lg:col-span-5">
               Our flyer also lists Key Lime and Caramel pound cakes and a variety of cookies. Ask
               about them when you text.
             </p>
           </div>
-          <div className="mt-14">
+          <div className="mt-12">
             <CakeMenuList />
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="flyer-heading" className="bg-bone-2 border-y">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <section aria-labelledby="flyer-heading">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
           <div className="lg:col-span-5">
-            <Eyebrow>The flyer</Eyebrow>
-            <h2 id="flyer-heading" className="font-display mt-4 text-5xl leading-[0.9] uppercase">
+            <Eyebrow>Official dessert seal</Eyebrow>
+            <h2
+              id="flyer-heading"
+              className="font-display mt-3 text-4xl leading-[0.92] uppercase sm:text-6xl"
+            >
               Food or desserts, one number.
             </h2>
-            <p className="text-foreground/80 mt-6 max-w-md text-lg leading-8">
-              Text or call {COMPANY.contacts.phone.display} for cakes, cookies, or a full catering
-              spread.
+            <p className="text-foreground/80 mt-5 max-w-md text-base leading-7 sm:text-lg sm:leading-8">
+              Text or call {COMPANY.contacts.phone.display} for whole pound cakes, infused rum
+              cakes, cookies, or a full party catering spread.
             </p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
-            <Image
-              src="/images/hott-meals-enhanced-flyer.png"
-              alt={`${COMPANY.divisions.catering} flyer: pound cakes in lemon, vanilla, butter, sweet potato, key lime and caramel; Hennessy rum, Caribbean coffee rum and midnight mocha rum infused cakes; a free cake on orders over $200, excluding infusion cakes; and a variety of cookies`}
-              width={1254}
-              height={1254}
-              sizes="(min-width: 1024px) 34rem, 90vw"
-              className="mx-auto h-auto w-full max-w-lg"
-            />
+            <div className="bg-card border-border mx-auto flex max-w-md items-center justify-center rounded-3xl border p-6 sm:p-8">
+              <div className="border-border-strong relative aspect-square w-full max-w-sm overflow-hidden rounded-full border-2 bg-black shadow-lg">
+                <Image
+                  src="/images/hott-meals-enhanced-flyer.png"
+                  alt={`${COMPANY.divisions.catering} flyer: pound cakes in lemon, vanilla, butter, sweet potato, key lime and caramel; Hennessy rum, Caribbean coffee rum and midnight mocha rum infused cakes; a free cake on orders over $200, excluding infusion cakes; and a variety of cookies`}
+                  fill
+                  sizes="(min-width: 1024px) 24rem, 80vw"
+                  className="scale-[1.06] object-cover"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>

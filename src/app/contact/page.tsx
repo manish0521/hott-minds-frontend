@@ -18,7 +18,7 @@ export default function ContactPage() {
         <Breadcrumbs trail={breadcrumbTrail(PAGES.contact)} />
       </div>
       <ContactPanel />
-      <PageFaq faqs={CONTACT_FAQS} title="Before you send." className="border-t" />
+      <PageFaq faqs={CONTACT_FAQS} title="Before you send." className="bg-bone-2 border-t" />
     </>
   );
 }

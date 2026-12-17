@@ -1,5 +1,6 @@
 import { Gift } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import Eyebrow from "@/components/site/Eyebrow";
 import PillLink from "@/components/site/PillLink";
 import { PAN_SIZES, SAVORY_FEASTS } from "@/constants/catering";
@@ -14,84 +15,114 @@ export default function CateringSection() {
       aria-labelledby="catering-heading"
       className="bg-bone-2 overflow-x-clip border-y"
     >
-      <div className="mx-auto grid max-w-7xl gap-14 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-28">
-        <div className="relative self-start lg:col-span-5">
-          <div className="border-foreground relative aspect-square overflow-hidden rounded-[1.75rem] border-2 bg-white">
-            <Image
-              src="/images/hott-meals-rum-bundt-cake.jpg"
-              alt="Glazed bundt cake topped with chopped pecans, with one slice cut to show the golden crumb"
-              fill
-              sizes="(min-width: 1024px) 30rem, 90vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="border-foreground absolute right-3 -bottom-8 w-2/5 rotate-3 overflow-hidden rounded-full border-2 bg-white shadow-xl lg:-right-6">
-            <Image
-              src="/images/hott-meals-enhanced-flyer.png"
-              alt="Hott Meals Instantly flyer listing pound cakes, infused rum cakes, and the free cake offer"
-              width={320}
-              height={320}
-              sizes="12rem"
-              className="h-auto w-full"
-            />
-          </div>
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:items-stretch lg:px-8 lg:py-26">
+        <div className="flex flex-col justify-between gap-5 lg:col-span-5">
+          <figure className="bg-card border-border-strong overflow-hidden rounded-2xl border p-2.5">
+            <div className="bg-paper relative aspect-square overflow-hidden rounded-xl">
+              <Image
+                src="/images/hott-meals-rum-bundt-cake.jpg"
+                alt="Glazed bundt cake topped with chopped pecans, with one slice cut to show the golden crumb"
+                fill
+                sizes="(min-width: 1024px) 30rem, 90vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="text-muted-foreground px-2 pt-3 pb-1 text-xs">
+              Whole homemade pound &amp; rum infusion cakes · Baked in{" "}
+              {COMPANY.contacts.location.city}
+            </figcaption>
+          </figure>
+
+          <Link
+            href={PAGES.cakes.path}
+            className="group bg-card hover:border-border-strong border-border flex items-center gap-4 rounded-2xl border p-4 transition-colors sm:p-5"
+          >
+            <div className="border-border-strong relative size-22 shrink-0 overflow-hidden rounded-full border bg-black sm:size-26">
+              <Image
+                src="/images/hott-meals-enhanced-flyer.png"
+                alt="Hott Meals Instantly seal listing pound cakes, infused rum cakes, and the free cake offer"
+                fill
+                sizes="7rem"
+                className="scale-[1.06] object-cover transition-transform duration-300 group-hover:scale-[1.1]"
+              />
+            </div>
+            <div className="min-w-0">
+              <p className="text-highlight flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase">
+                <Gift aria-hidden className="size-3.5 shrink-0" />
+                <span>Free cake promo</span>
+              </p>
+              <p className="font-display mt-1 text-xl leading-tight uppercase sm:text-2xl">
+                Free whole pound cake over {COMPANY.pricing.cateringCakePromoThreshold}
+              </p>
+              <p className="text-muted-foreground mt-1 text-xs leading-5">
+                Included with food catering orders over {COMPANY.pricing.cateringCakePromoThreshold}
+                . Excludes infusion cakes.
+              </p>
+            </div>
+          </Link>
         </div>
 
-        <div className="lg:col-span-6 lg:col-start-7">
-          <span
-            aria-hidden
-            className="font-display block text-8xl leading-none text-transparent [-webkit-text-stroke:1.5px_var(--muted-foreground)]"
-          >
-            02
-          </span>
-          <Eyebrow className="mt-8">{COMPANY.divisions.catering}</Eyebrow>
-          <h2
-            id="catering-heading"
-            className="font-display mt-4 text-5xl leading-[0.9] text-balance uppercase sm:text-6xl"
-          >
-            Party catering &amp; homemade cakes.
-          </h2>
-          <p className="text-foreground/80 mt-6 max-w-lg text-lg leading-8">
-            Hot buffet pans for birthdays, reunions, repasts and celebrations in{" "}
-            {COMPANY.contacts.location.city}, plus whole homemade pound cakes and rum infusion
-            cakes.
-          </p>
-
-          <dl className="mt-8 grid grid-cols-2 border-y">
-            <div className="flex flex-col-reverse border-r py-5 pr-4">
-              <dt className="text-muted-foreground mt-1 text-sm">guests per half pan</dt>
-              <dd className="font-display text-5xl tabular-nums">
-                {PAN_SIZES.half.min}–{PAN_SIZES.half.max}
-              </dd>
-            </div>
-            <div className="flex flex-col-reverse py-5 pl-6">
-              <dt className="text-muted-foreground mt-1 text-sm">guests per full pan</dt>
-              <dd className="font-display text-5xl tabular-nums">
-                {PAN_SIZES.full.min}–{PAN_SIZES.full.max}
-              </dd>
-            </div>
-          </dl>
-
-          <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
-            {SAVORY_FEASTS.map((dish) => (
-              <li key={dish.title} className="border-b py-3 text-sm font-medium">
-                {dish.title}
-              </li>
-            ))}
-            <li className="border-b py-3 text-sm font-medium">Pound &amp; rum infusion cakes</li>
-          </ul>
-
-          <p className="bg-background mt-8 flex items-start gap-3 rounded-2xl border p-4 text-sm leading-6">
-            <Gift aria-hidden className="text-highlight mt-0.5 size-5 shrink-0" />
-            <span>
-              <strong className="font-semibold">Free whole pound cake</strong> on any food catering
-              order over{" "}
-              <span className="text-highlight font-semibold">
-                {COMPANY.pricing.cateringCakePromoThreshold}
+        <div className="flex flex-col justify-between lg:col-span-6 lg:col-start-7">
+          <div>
+            <div className="flex items-center gap-4">
+              <span
+                aria-hidden
+                className="font-display text-6xl leading-none text-transparent [-webkit-text-stroke:1.5px_var(--muted-foreground)] sm:text-7xl"
+              >
+                02
               </span>
-              . Excludes infusion cakes.
-            </span>
-          </p>
+              <span className="bg-border-strong h-px flex-1" aria-hidden />
+            </div>
+            <Eyebrow className="mt-6">{COMPANY.divisions.catering}</Eyebrow>
+            <h2
+              id="catering-heading"
+              className="font-display mt-3 text-4xl leading-[0.92] text-balance uppercase sm:text-6xl"
+            >
+              Party catering &amp; homemade cakes.
+            </h2>
+            <p className="text-foreground/80 mt-5 max-w-lg text-base leading-7 sm:text-lg sm:leading-8">
+              Hot buffet pans for birthdays, reunions, repasts and celebrations in{" "}
+              {COMPANY.contacts.location.city}, plus whole homemade pound cakes and rum infusion
+              cakes.
+            </p>
+
+            <dl className="bg-card border-border mt-7 grid grid-cols-2 rounded-2xl border">
+              <div className="border-border flex flex-col-reverse border-r p-4 sm:p-5">
+                <dt className="text-muted-foreground mt-1 text-xs sm:text-sm">
+                  guests per half pan
+                </dt>
+                <dd className="font-display text-4xl leading-none tabular-nums sm:text-5xl">
+                  {PAN_SIZES.half.min}–{PAN_SIZES.half.max}
+                </dd>
+              </div>
+              <div className="flex flex-col-reverse p-4 sm:p-5">
+                <dt className="text-muted-foreground mt-1 text-xs sm:text-sm">
+                  guests per full pan
+                </dt>
+                <dd className="font-display text-4xl leading-none tabular-nums sm:text-5xl">
+                  {PAN_SIZES.full.min}–{PAN_SIZES.full.max}
+                </dd>
+              </div>
+            </dl>
+
+            <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
+              {SAVORY_FEASTS.map((dish, idx) => (
+                <li
+                  key={dish.title}
+                  className="border-border-strong/60 flex items-baseline gap-2.5 border-b py-3 text-sm font-medium"
+                >
+                  <span className="text-highlight font-mono text-xs tabular-nums">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span>{dish.title}</span>
+                </li>
+              ))}
+              <li className="border-border-strong/60 flex items-baseline gap-2.5 border-b py-3 text-sm font-medium">
+                <span className="text-highlight font-mono text-xs tabular-nums">06</span>
+                <span>Pound &amp; rum infusion cakes</span>
+              </li>
+            </ul>
+          </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <PillLink href={PAGES.catering.path}>See the catering menu</PillLink>

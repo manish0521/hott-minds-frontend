@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { NumberTicker } from "@/components/motion/number-ticker";
 import { EASE_OUT } from "@/lib/ease";
+import { useHydratedReducedMotion } from "@/lib/hooks/use-hydrated-reduced-motion";
 import { cn } from "@/lib/utils";
 
 export type Stat = {
@@ -31,19 +32,18 @@ export type StatsBandProps = {
 };
 
 export function StatsBand({ eyebrow, title, description, stats, className }: StatsBandProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
   const visibleStats = stats.slice(0, 4);
 
   return (
-    <section
-      className={cn("bg-background text-foreground w-full px-4 py-20 sm:px-8 sm:py-24", className)}
-    >
-      <div className="mx-auto w-full max-w-6xl">
+    <section className={cn("bg-background text-foreground w-full py-20 lg:py-24", className)}>
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.header
           initial={reduceMotion ? false : { opacity: 0, y: 18, filter: "blur(8px)" }}
+          animate={reduceMotion ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={reduceMotion ? undefined : { duration: 0.65, ease: EASE_OUT }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 0.65, ease: EASE_OUT }}
           className="grid gap-6 md:grid-cols-[1.3fr_0.7fr] md:items-end"
         >
           <div>
@@ -67,9 +67,12 @@ export function StatsBand({ eyebrow, title, description, stats, className }: Sta
 
         <motion.div
           initial={reduceMotion ? false : { scaleX: 0 }}
+          animate={reduceMotion ? { scaleX: 1 } : undefined}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={reduceMotion ? undefined : { duration: 0.85, ease: EASE_OUT, delay: 0.08 }}
+          transition={
+            reduceMotion ? { duration: 0 } : { duration: 0.85, ease: EASE_OUT, delay: 0.08 }
+          }
           aria-hidden
           className="bg-border mt-12 h-px origin-left"
         />
@@ -104,11 +107,12 @@ function BandStat({
   return (
     <motion.article
       initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+      animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={
         reduceMotion
-          ? undefined
+          ? { duration: 0 }
           : {
               duration: 0.6,
               ease: EASE_OUT,

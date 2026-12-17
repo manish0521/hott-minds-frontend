@@ -1,9 +1,10 @@
 "use client";
 
 import { ArrowLeftRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useId } from "react";
 import { EASE_OUT } from "@/lib/ease";
+import { useHydratedReducedMotion } from "@/lib/hooks/use-hydrated-reduced-motion";
 import { cn } from "@/lib/utils";
 import type { MatrixComparisonFeature, MatrixComparisonProduct } from "./matrix-comparison-data";
 import { MatrixComparisonValue } from "./matrix-comparison-value";
@@ -51,14 +52,14 @@ export function SpotlightComparison({
   id: sectionId,
   className,
 }: SpotlightComparisonProps) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
   const id = useId();
   return (
     <section
       id={sectionId}
-      className={cn("bg-background text-foreground w-full px-4 py-20 sm:px-8 sm:py-24", className)}
+      className={cn("bg-background text-foreground w-full py-20 lg:py-24", className)}
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           {eyebrow ? (
             <p className="text-highlight text-xs font-semibold tracking-[0.2em] uppercase">
@@ -79,10 +80,11 @@ export function SpotlightComparison({
         </div>
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 12 }}
+          animate={reduce ? { opacity: 1, y: 0 } : undefined}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: reduce ? 0 : 0.4, ease: EASE_OUT }}
-          className="bg-background mt-12"
+          className="bg-card border-border mt-12 rounded-2xl border p-2 sm:p-4"
         >
           <section
             className="focus-visible:ring-ring overflow-x-auto rounded-2xl focus-visible:ring-2 focus-visible:outline-none"
@@ -109,7 +111,7 @@ export function SpotlightComparison({
                 <tr>
                   <th
                     scope="col"
-                    className="bg-background text-muted-foreground sticky left-0 z-10 px-4 pt-8 pb-6 text-left align-bottom text-sm font-medium"
+                    className="bg-card text-muted-foreground sticky left-0 z-10 px-4 pt-8 pb-6 text-left align-bottom text-sm font-medium"
                   >
                     {rowHeader}
                   </th>
@@ -149,48 +151,54 @@ export function SpotlightComparison({
                 </tr>
               </thead>
               <tbody>
-                {features.map((feature, index) => (
-                  <tr key={feature.id}>
-                    <th
-                      scope="row"
-                      className="border-border/60 bg-background sticky left-0 z-10 border-t px-4 py-4 text-left text-sm leading-6 font-medium"
-                    >
-                      {feature.name}
-                    </th>
-                    {products.map((product) => (
-                      <td
-                        key={product.id}
-                        className={cn(
-                          "px-4 py-4 text-center",
-                          product.id === featuredId ? "bg-accent/10" : "border-border/60 border-t"
-                        )}
+                {features.map((feature, index) => {
+                  const isLastRow = !showTotals && index === features.length - 1;
+                  return (
+                    <tr key={feature.id}>
+                      <th
+                        scope="row"
+                        className="border-border/60 bg-card sticky left-0 z-10 border-t px-4 py-4 text-left text-sm leading-6 font-medium"
                       >
-                        <motion.div
-                          initial={reduce ? false : { opacity: 0, scale: 0.9 }}
-                          whileInView={{ opacity: 1, scale: 1 }}
-                          viewport={{ once: true, amount: 0.5 }}
-                          transition={{
-                            duration: reduce ? 0 : 0.25,
-                            delay: reduce ? 0 : Math.min(index, 6) * 0.035,
-                            ease: EASE_OUT,
-                          }}
+                        {feature.name}
+                      </th>
+                      {products.map((product) => (
+                        <td
+                          key={product.id}
+                          className={cn(
+                            "px-4 py-4 text-center",
+                            product.id === featuredId
+                              ? cn("bg-accent/10", isLastRow && "rounded-b-2xl")
+                              : "border-border/60 border-t"
+                          )}
                         >
-                          <MatrixComparisonValue
-                            value={feature.values[product.id]}
-                            emphasized={product.id === featuredId}
-                          />
-                        </motion.div>
-                      </td>
-                    ))}
-                  </tr>
-                ))}
+                          <motion.div
+                            initial={reduce ? false : { opacity: 0, scale: 0.9 }}
+                            animate={reduce ? { opacity: 1, scale: 1 } : undefined}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true, amount: 0.5 }}
+                            transition={{
+                              duration: reduce ? 0 : 0.25,
+                              delay: reduce ? 0 : Math.min(index, 6) * 0.035,
+                              ease: EASE_OUT,
+                            }}
+                          >
+                            <MatrixComparisonValue
+                              value={feature.values[product.id]}
+                              emphasized={product.id === featuredId}
+                            />
+                          </motion.div>
+                        </td>
+                      ))}
+                    </tr>
+                  );
+                })}
               </tbody>
               {showTotals ? (
                 <tfoot>
                   <tr>
                     <th
                       scope="row"
-                      className="border-border/60 bg-background text-muted-foreground sticky left-0 z-10 border-t px-4 py-6 text-left text-xs font-medium"
+                      className="border-border/60 bg-card text-muted-foreground sticky left-0 z-10 border-t px-4 py-6 text-left text-xs font-medium"
                     >
                       Features marked included
                     </th>

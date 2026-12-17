@@ -94,13 +94,13 @@ const CARE_TIPS = [
 
 function Checklist({ items }: { items: string[] }) {
   return (
-    <ul className="mt-8 space-y-4">
+    <ul className="border-border mt-6 divide-y border-t">
       {items.map((item) => (
-        <li key={item} className="flex gap-3 leading-7">
-          <span className="bg-muted mt-1 grid size-5 shrink-0 place-items-center rounded-full">
+        <li key={item} className="flex items-start gap-3 py-3.5 text-sm leading-6 sm:text-base">
+          <span className="bg-primary/15 text-highlight mt-0.5 grid size-5 shrink-0 place-items-center rounded-full">
             <Check aria-hidden className="size-3" />
           </span>
-          {item}
+          <span>{item}</span>
         </li>
       ))}
     </ul>
@@ -166,20 +166,20 @@ export default function DtfGuidePage() {
       />
 
       <section id="artwork" aria-labelledby="artwork-heading" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-7xl gap-16 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-28">
-          <div>
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:py-26">
+          <div className="bg-card border-border rounded-2xl border p-6 sm:p-8">
             <Eyebrow>Before you order</Eyebrow>
             <h2
               id="artwork-heading"
-              className="font-display mt-4 text-5xl leading-[0.9] uppercase sm:text-6xl"
+              className="font-display mt-3 text-4xl leading-[0.92] uppercase sm:text-5xl"
             >
               Prepare your artwork.
             </h2>
             <Checklist items={ARTWORK_RULES} />
           </div>
-          <div>
+          <div className="bg-card border-border rounded-2xl border p-6 sm:p-8">
             <Eyebrow>After it arrives</Eyebrow>
-            <h2 className="font-display mt-4 text-5xl leading-[0.9] uppercase sm:text-6xl">
+            <h2 className="font-display mt-3 text-4xl leading-[0.92] uppercase sm:text-5xl">
               Care for the print.
             </h2>
             <Checklist items={CARE_TIPS} />
@@ -187,7 +187,7 @@ export default function DtfGuidePage() {
         </div>
       </section>
 
-      <PageFaq faqs={DTF_FAQS} title="DTF questions." className="border-t" />
+      <PageFaq faqs={DTF_FAQS} title="DTF questions." className="bg-bone-2 border-t" />
 
       <CtaBand
         eyebrow={`${COMPANY.divisions.apparel}`}

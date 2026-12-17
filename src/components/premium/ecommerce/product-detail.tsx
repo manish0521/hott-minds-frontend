@@ -72,12 +72,12 @@ export function ProductDetail({
   const price = option?.price ?? product.price;
 
   return (
-    <section
-      className={cn("bg-background text-foreground w-full px-4 py-10 sm:px-8 sm:py-14", className)}
-    >
-      <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-2 lg:gap-16">
-        <ProductGallery key={product.id} product={product} />
-        <div className="max-w-lg">
+    <section className={cn("bg-background text-foreground w-full py-10 sm:py-14", className)}>
+      <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+        <div className="lg:col-span-6">
+          <ProductGallery key={product.id} product={product} />
+        </div>
+        <div className="max-w-xl lg:col-span-6">
           <p className="text-highlight text-xs font-semibold tracking-[0.2em] uppercase">
             {eyebrow}
           </p>

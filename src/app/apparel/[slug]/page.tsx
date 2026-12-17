@@ -80,7 +80,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <>
       <JsonLd data={productJsonLd(product, trail)} />
-      <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
         <Breadcrumbs trail={trail} />
       </div>
       <ProductDetail
@@ -109,22 +109,24 @@ export default async function ProductPage({ params }: ProductPageProps) {
         ]}
       />
 
-      <section aria-labelledby="summary-heading" className="border-t">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-16 sm:px-8 lg:grid-cols-12">
+      <section aria-labelledby="summary-heading" className="bg-bone-2 border-y">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
           <div className="lg:col-span-4">
             <Eyebrow>In short</Eyebrow>
             <h2
               id="summary-heading"
-              className="font-display mt-4 text-4xl leading-[0.92] uppercase"
+              className="font-display mt-3 text-4xl leading-[0.92] uppercase"
             >
               {product.shortName}
             </h2>
           </div>
-          <p className="text-foreground/80 text-lg leading-8 lg:col-span-8">{product.answer}</p>
+          <p className="text-foreground/85 bg-card border-border rounded-2xl border p-6 text-base leading-7 sm:p-7 sm:text-lg sm:leading-8 lg:col-span-8">
+            {product.answer}
+          </p>
         </div>
       </section>
 
-      <PageFaq faqs={product.faqs} title={`${product.shortName} questions.`} className="border-t" />
+      <PageFaq faqs={product.faqs} title={`${product.shortName} questions.`} />
 
       <section aria-labelledby="more-heading" className="bg-bone-2 border-t">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">

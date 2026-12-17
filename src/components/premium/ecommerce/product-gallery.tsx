@@ -1,10 +1,10 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/motion/button";
+import { useHydratedReducedMotion } from "@/lib/hooks/use-hydrated-reduced-motion";
 import { cn } from "@/lib/utils";
 import type { CommerceProduct } from "./ecommerce-data";
 
@@ -15,7 +15,7 @@ export function ProductGallery({ product }: { product: CommerceProduct }) {
   const [active, setActive] = useState(0);
   const viewport = useRef<HTMLDivElement>(null);
   const indexRef = useRef(0);
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
   const current = Math.min(active, images.length - 1);
   useEffect(() => {
     const element = viewport.current;
@@ -42,7 +42,7 @@ export function ProductGallery({ product }: { product: CommerceProduct }) {
   }
   return (
     <div className="min-w-0">
-      <div className="bg-muted relative overflow-hidden rounded-3xl">
+      <div className="bg-paper border-border-strong relative overflow-hidden rounded-3xl border">
         <div
           ref={viewport}
           role="group"
@@ -91,7 +91,8 @@ export function ProductGallery({ product }: { product: CommerceProduct }) {
                 alt={image.alt}
                 fill
                 sizes="(min-width: 1024px) 36rem, 100vw"
-                priority={index === 0}
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : undefined}
                 draggable={false}
                 className="object-cover"
               />

@@ -78,7 +78,6 @@ export default function ApparelPage() {
             <ButtonLink
               href={getSmsLink(`Hi ${COMPANY.name}! I'd like custom shirts printed.`)}
               size="lg"
-              className="font-semibold"
             >
               <MessageSquareText aria-hidden className="size-4" />
               Text your design
@@ -112,32 +111,38 @@ export default function ApparelPage() {
       />
 
       <section id="prices" aria-labelledby="prices-heading" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-26">
           <div className="lg:col-span-5">
             <Eyebrow>Official pricing</Eyebrow>
             <h2
               id="prices-heading"
-              className="font-display mt-4 text-5xl leading-[0.9] uppercase sm:text-6xl"
+              className="font-display mt-3 text-4xl leading-[0.92] uppercase sm:text-6xl"
             >
               The price sheet.
             </h2>
-            <p className="text-foreground/80 mt-6 max-w-md text-lg leading-8">
+            <p className="text-foreground/80 mt-5 max-w-md text-base leading-7 sm:text-lg sm:leading-8">
               Shirt prices include the front print. Hoodies, caps, and mugs are made to order — text
               us your design and quantities for anything not listed.
             </p>
-            <figure className="mt-10 max-w-xs -rotate-2">
+            <figure className="bg-card border-border-strong mt-8 max-w-xs overflow-hidden rounded-2xl border p-2.5">
               <Image
                 src="/images/official-price-sheet.jpg"
                 alt={`${COMPANY.name} official pricing card: adult custom shirts ${adultTee}, youth ${youthTee}, full-back printing $5.00 and up; hoodies, caps and mugs by custom order`}
                 width={896}
                 height={1200}
                 sizes="20rem"
-                className="h-auto w-full rounded-xl border shadow-2xl"
+                className="h-auto w-full rounded-xl"
               />
+              <figcaption className="text-muted-foreground px-1.5 pt-2.5 pb-0.5 text-xs">
+                Printed studio rate card · {COMPANY.divisions.apparel}
+              </figcaption>
             </figure>
           </div>
-          <div className="lg:col-span-6 lg:col-start-7 lg:self-center">
+          <div className="lg:col-span-6 lg:col-start-7">
             <PriceLedger
+              framed
+              title="Official Print Rate Card"
+              badge="Front print included"
               rows={[
                 { label: "Adult custom shirt", price: adultTee, note: "Front print included" },
                 { label: "Youth custom shirt", price: youthTee, note: "Front print included" },
@@ -154,21 +159,23 @@ export default function ApparelPage() {
                 { label: "Snapback cap", price: "$18.00", note: "Structured 6-panel, adjustable" },
                 { label: "Mug or tumbler", price: "$16.00", note: "UV-DTF print, names & logos" },
               ]}
+              footer={
+                <p className="text-muted-foreground text-sm">
+                  Ordering 12 or more for an event? Group orders get a discount — see{" "}
+                  {reunion ? (
+                    <Link
+                      href={productPath(reunion)}
+                      className="text-foreground font-medium underline underline-offset-4"
+                    >
+                      family reunion shirts
+                    </Link>
+                  ) : (
+                    "family reunion shirts"
+                  )}
+                  .
+                </p>
+              }
             />
-            <p className="text-muted-foreground mt-6 text-sm">
-              Ordering 12 or more for an event? Group orders get a discount — see{" "}
-              {reunion ? (
-                <Link
-                  href={productPath(reunion)}
-                  className="text-foreground font-medium underline underline-offset-4"
-                >
-                  family reunion shirts
-                </Link>
-              ) : (
-                "family reunion shirts"
-              )}
-              .
-            </p>
           </div>
         </div>
       </section>
@@ -178,18 +185,18 @@ export default function ApparelPage() {
         aria-labelledby="products-heading"
         className="bg-bone-2 scroll-mt-24 border-y"
       >
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-26">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <Eyebrow>Products</Eyebrow>
               <h2
                 id="products-heading"
-                className="font-display mt-4 text-5xl leading-[0.9] uppercase sm:text-6xl"
+                className="font-display mt-3 text-4xl leading-[0.92] uppercase sm:text-6xl"
               >
                 Pick a blank. Bring the art.
               </h2>
             </div>
-            <p className="text-muted-foreground max-w-sm">
+            <p className="text-muted-foreground max-w-sm text-sm leading-6 sm:text-base">
               Every product can carry your own design. Open one for sizes, prices, and answers.
             </p>
           </div>
@@ -212,22 +219,22 @@ export default function ApparelPage() {
           { value: 1, label: "Piece minimum", sub: "Or 100+ for big events" },
           { value: 60, suffix: "+", label: "Washes", sub: "Without cracking or peeling" },
         ]}
-        className="dark"
+        className="dark halftone"
       />
 
       <section aria-labelledby="why-heading">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:items-start lg:px-8 lg:py-26">
           <div className="lg:col-span-4">
             <Eyebrow>Why DTF</Eyebrow>
             <h2
               id="why-heading"
-              className="font-display mt-4 text-5xl leading-[0.9] uppercase sm:text-6xl"
+              className="font-display mt-3 text-4xl leading-[0.92] uppercase sm:text-6xl"
             >
               Full color, no catch.
             </h2>
             <Link
               href={PAGES.dtfGuide.path}
-              className="group mt-8 inline-flex items-center gap-1.5 font-semibold underline-offset-4 hover:underline"
+              className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline sm:text-base"
             >
               Read the DTF printing guide
               <ArrowUpRight
@@ -236,14 +243,19 @@ export default function ApparelPage() {
               />
             </Link>
           </div>
-          <ul className="grid gap-px border-t sm:grid-cols-3 lg:col-span-8">
-            {WHY_DTF.map((point) => (
+          <ul className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
+            {WHY_DTF.map((point, idx) => (
               <li
                 key={point.title}
-                className="border-b py-8 sm:border-b-0 sm:border-l sm:px-6 sm:first:border-l-0 sm:first:pl-0"
+                className="bg-card border-border flex flex-col justify-between rounded-2xl border p-6"
               >
-                <h3 className="font-display text-2xl uppercase">{point.title}</h3>
-                <p className="text-muted-foreground mt-3 leading-7">{point.body}</p>
+                <span className="text-highlight font-mono text-xs font-semibold tabular-nums">
+                  0{idx + 1}
+                </span>
+                <div className="mt-6">
+                  <h3 className="font-display text-2xl leading-tight uppercase">{point.title}</h3>
+                  <p className="text-muted-foreground mt-2.5 text-sm leading-6">{point.body}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -253,17 +265,17 @@ export default function ApparelPage() {
       <section
         id="how-it-works"
         aria-labelledby="process-heading"
-        className="scroll-mt-24 border-t"
+        className="bg-bone-2 scroll-mt-24 border-t"
       >
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-26">
           <Eyebrow>How ordering works</Eyebrow>
           <h2
             id="process-heading"
-            className="font-display mt-4 text-5xl leading-[0.9] uppercase sm:text-6xl"
+            className="font-display mt-3 text-4xl leading-[0.92] uppercase sm:text-6xl"
           >
             Four steps. No guesswork.
           </h2>
-          <ProcessSteps steps={STEPS} className="mt-12" />
+          <ProcessSteps steps={STEPS} className="mt-10" />
         </div>
       </section>
 

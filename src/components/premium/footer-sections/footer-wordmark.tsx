@@ -1,11 +1,12 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/motion/button";
 import { EASE_OUT } from "@/lib/ease";
+import { useHydratedReducedMotion } from "@/lib/hooks/use-hydrated-reduced-motion";
 import { cn } from "@/lib/utils";
 
 export type FooterWordmarkLink = {
@@ -77,14 +78,14 @@ export function FooterWordmark({
   wordmarkClassName,
   className,
 }: FooterWordmarkProps) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
   return (
     <footer
       className={cn("bg-primary/10 text-foreground isolate w-full overflow-hidden", className)}
     >
       <div className="border-border bg-background relative z-10 rounded-b-3xl border-b">
-        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-12 px-6 pt-12 pb-8 sm:px-10 sm:pt-16 lg:grid-cols-2 lg:gap-y-28">
-          <div>
+        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-12 px-4 pt-12 pb-10 sm:px-6 sm:pt-16 lg:grid-cols-12 lg:gap-y-14 lg:px-8">
+          <div className="lg:col-span-5">
             <h2 className="font-display max-w-md text-4xl leading-[0.95] text-balance uppercase sm:text-5xl">
               {headline}
               <span className="text-highlight block">{secondaryLine}</span>
@@ -93,23 +94,25 @@ export function FooterWordmark({
               <ButtonLink
                 href={action.href}
                 {...(action.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-                className="mt-6 h-9 gap-2 px-4"
+                className="mt-6 h-10 gap-2 px-5"
               >
                 {action.label}
                 <ArrowUpRight aria-hidden className="size-4" />
               </ButtonLink>
             ) : null}
           </div>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 lg:col-span-7">
             {columns.map((column) => (
               <nav key={column.title} aria-label={column.title}>
-                <h3 className="text-muted-foreground mb-3 text-sm">{column.title}</h3>
-                <ul>
+                <h3 className="text-muted-foreground border-border mb-3 border-b pb-2 text-xs font-semibold tracking-[0.16em] uppercase">
+                  {column.title}
+                </h3>
+                <ul className="space-y-0.5">
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <FooterLink
                         link={link}
-                        className="text-foreground hover:text-primary focus-visible:outline-ring inline-flex min-h-10 items-center rounded-full text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+                        className="text-foreground/90 hover:text-primary focus-visible:outline-ring inline-flex min-h-9 items-center rounded-full text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
                       />
                     </li>
                   ))}
@@ -117,25 +120,28 @@ export function FooterWordmark({
               </nav>
             ))}
           </div>
-          <div className="lg:col-start-2">
-            <div className="mb-4 flex items-center gap-2.5">
-              {logo ? <span aria-hidden>{logo}</span> : null}
-              <span className="font-display text-lg tracking-wide uppercase">{brand}</span>
+          <div className="border-border/60 flex flex-col justify-between gap-4 border-t pt-6 sm:flex-row sm:items-end lg:col-span-12">
+            <div>
+              <div className="mb-2 flex items-center gap-2.5">
+                {logo ? <span aria-hidden>{logo}</span> : null}
+                <span className="font-display text-lg tracking-wide uppercase">{brand}</span>
+              </div>
+              <p className="text-muted-foreground text-xs leading-5">{copyright}</p>
+              {location ? (
+                <p className="text-muted-foreground text-xs leading-5">{location}</p>
+              ) : null}
             </div>
-            <p className="text-muted-foreground text-xs leading-5">{copyright}</p>
-            {location ? (
-              <p className="text-muted-foreground text-xs leading-5">{location}</p>
-            ) : null}
-            {children}
+            <div className="sm:text-right">{children}</div>
           </div>
         </div>
       </div>
       <div aria-hidden className="w-full overflow-hidden pt-5 sm:pt-8">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 30 }}
+          animate={reduce ? { opacity: 1, y: 0 } : undefined}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.8, ease: EASE_OUT }}
+          transition={reduce ? { duration: 0 } : { duration: 0.8, ease: EASE_OUT }}
         >
           <svg
             aria-hidden="true"

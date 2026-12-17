@@ -130,10 +130,13 @@
   html {
     @apply font-sans;
     scroll-padding-top: calc(var(--header-height) + 1rem);
+    scrollbar-color: var(--border-strong) transparent;
+    caret-color: var(--primary);
   }
 
   body {
     @apply bg-background text-foreground;
+    text-underline-offset: 0.22em;
   }
 }
 

@@ -57,7 +57,7 @@ export default function SiteFooter() {
       }}
       columns={COLUMNS}
       logo={
-        <Image src="/images/logo-mark.png" alt="" width={29} height={30} className="size-7.5" />
+        <Image src="/images/logo-mark.png" alt="" width={29} height={30} className="h-7.5 w-auto" />
       }
       copyright={`© ${new Date().getFullYear()} ${COMPANY.legalName}. All rights reserved.`}
       location={`${location.city}, ${location.region} · Run by ${COMPANY.owners.combined}`}

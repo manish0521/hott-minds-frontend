@@ -45,7 +45,6 @@ export default function CateringPage() {
             <ButtonLink
               href={getSmsLink(`Hi ${COMPANY.name}! I'd like a catering quote for an event on `)}
               size="lg"
-              className="font-semibold"
             >
               <MessageSquareText aria-hidden className="size-4" />
               Text for a quote
@@ -76,40 +75,56 @@ export default function CateringPage() {
       />
 
       <section id="menu" aria-labelledby="menu-heading" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-28">
-          <div className="lg:col-span-4">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:items-start lg:px-8 lg:py-26">
+          <div className="lg:sticky lg:top-24 lg:col-span-4">
             <Eyebrow>The hot menu</Eyebrow>
             <h2
               id="menu-heading"
-              className="font-display mt-4 text-5xl leading-[0.9] uppercase sm:text-6xl"
+              className="font-display mt-3 text-4xl leading-[0.92] uppercase sm:text-6xl"
             >
               Ordered by the pan.
             </h2>
-            <p className="text-foreground/80 mt-6 max-w-sm text-lg leading-8">
+            <p className="text-foreground/80 mt-5 max-w-sm text-base leading-7 sm:text-lg sm:leading-8">
               Every dish comes by the half pan or the full pan. Text the date, the headcount, and
               the dishes you want for a quote.
             </p>
           </div>
-          <ol className="border-t lg:col-span-8">
-            {SAVORY_FEASTS.map((dish, index) => (
-              <li
-                key={dish.title}
-                className="grid gap-2 border-b py-6 sm:grid-cols-[4rem_1fr] sm:gap-6"
-              >
-                <span
-                  aria-hidden
-                  className="font-display text-muted-foreground text-2xl tabular-nums"
+          <div className="bg-card border-border rounded-2xl border p-6 sm:p-8 lg:col-span-8">
+            <div className="border-border mb-2 flex items-center justify-between border-b pb-4">
+              <span className="text-muted-foreground text-xs font-semibold tracking-[0.18em] uppercase">
+                Savory Buffet Pans
+              </span>
+              <span className="bg-muted text-foreground rounded-full px-2.5 py-0.5 text-xs font-medium">
+                Half ({HALF}) · Full ({FULL})
+              </span>
+            </div>
+            <ol>
+              {SAVORY_FEASTS.map((dish, index) => (
+                <li
+                  key={dish.title}
+                  className="border-border grid gap-2 border-b py-5 last:border-b-0 last:pb-0 sm:grid-cols-[3rem_1fr] sm:gap-5"
                 >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="font-display text-2xl uppercase sm:text-3xl">{dish.title}</h3>
-                  <p className="text-muted-foreground mt-2 max-w-2xl leading-7">{dish.desc}</p>
-                  <p className="mt-3 text-sm font-medium">{dish.serves}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+                  <span
+                    aria-hidden
+                    className="font-display text-highlight text-2xl leading-tight tabular-nums"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-display text-2xl uppercase sm:text-3xl">{dish.title}</h3>
+                      <span className="bg-muted text-muted-foreground rounded-full px-2.5 py-0.5 text-xs font-medium">
+                        {dish.serves}
+                      </span>
+                    </div>
+                    <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-6 sm:text-base sm:leading-7">
+                      {dish.desc}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -118,16 +133,16 @@ export default function CateringPage() {
         aria-labelledby="pan-heading"
         className="bg-bone-2 scroll-mt-24 border-y"
       >
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-28">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-26">
           <div className="lg:col-span-5">
             <Eyebrow>Pan size guide</Eyebrow>
             <h2
               id="pan-heading"
-              className="font-display mt-4 text-5xl leading-[0.9] uppercase sm:text-6xl"
+              className="font-display mt-3 text-4xl leading-[0.92] uppercase sm:text-6xl"
             >
               How much food do I need?
             </h2>
-            <p className="text-foreground/80 mt-6 max-w-md text-lg leading-8">
+            <p className="text-foreground/80 mt-5 max-w-md text-base leading-7 sm:text-lg sm:leading-8">
               Plan one full pan of each dish for every {FULL} guests, or one half pan for every{" "}
               {HALF}.
               {FIFTY
@@ -137,7 +152,7 @@ export default function CateringPage() {
           </div>
           <div className="min-w-0 lg:col-span-6 lg:col-start-7">
             <PanGuideTable />
-            <p className="text-muted-foreground mt-4 text-sm">
+            <p className="text-muted-foreground mt-3.5 text-xs sm:text-sm">
               Estimates per dish. For big appetites or long events, order toward the higher number.
             </p>
           </div>
@@ -147,38 +162,38 @@ export default function CateringPage() {
       <FreeCakeBand link={{ label: "See the cake menu", href: PAGES.cakes.path }} />
 
       <section aria-labelledby="events-heading">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-26">
           <div className="lg:col-span-7">
-            <h2
-              id="events-heading"
-              className="text-highlight text-xs font-semibold tracking-[0.2em] uppercase"
-            >
-              Events we cater
-            </h2>
-            <ul className="mt-6">
-              {CATERED_EVENTS.map((event) => (
+            <Eyebrow>Events we cater</Eyebrow>
+            <ul className="border-border mt-5 border-t">
+              {CATERED_EVENTS.map((event, idx) => (
                 <li
                   key={event}
-                  className="font-display border-b py-2 text-5xl leading-none uppercase first:border-t sm:text-6xl"
+                  className="border-border flex items-baseline gap-4 border-b py-3.5 sm:py-4"
                 >
-                  {event}
+                  <span className="text-highlight font-mono text-xs font-semibold tabular-nums">
+                    0{idx + 1}
+                  </span>
+                  <span className="font-display text-3xl leading-none uppercase sm:text-5xl">
+                    {event}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
-          <aside className="bg-card self-end rounded-[1.75rem] border p-8 lg:col-span-4 lg:col-start-9">
+          <aside className="bg-card border-border rounded-2xl border p-7 sm:p-8 lg:col-span-4 lg:col-start-9">
             <Eyebrow>Both services, one text</Eyebrow>
-            <h3 className="font-display mt-4 text-3xl leading-none uppercase">
+            <h3 className="font-display mt-3 text-3xl leading-[0.95] uppercase">
               Matching shirts for the same event.
             </h3>
-            <p className="text-muted-foreground mt-4 leading-7">
+            <p className="text-muted-foreground mt-4 text-sm leading-6 sm:text-base sm:leading-7">
               {COMPANY.divisions.apparel} prints the reunion or party shirts while we cook. Tell us
               both in one message.
             </p>
             {reunion ? (
               <Link
                 href={productPath(reunion)}
-                className="group mt-6 inline-flex items-center gap-1.5 font-semibold underline-offset-4 hover:underline"
+                className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline sm:text-base"
               >
                 Family reunion shirts
                 <ArrowUpRight

@@ -32,7 +32,7 @@ export default function HomePage() {
     <>
       <JsonLd data={homeJsonLd(HOME_FAQS)} />
       <HomeHero />
-      <Ticker items={TICKER} />
+      <Ticker items={TICKER} variant="blaze" />
       <ApparelSection />
       <CateringSection />
       <AboutSection />
@@ -40,6 +40,7 @@ export default function HomePage() {
         faqs={HOME_FAQS}
         title="Good to know."
         description={`How ordering works for both ${COMPANY.name} services.`}
+        className="bg-bone-2"
       />
       <CtaBand
         eyebrow="One text, both services"

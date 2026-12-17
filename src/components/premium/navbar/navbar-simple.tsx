@@ -6,12 +6,12 @@ import {
   motion,
   type Transition,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
 } from "motion/react";
 import { type ReactNode, type RefObject, useState } from "react";
 import { Button, ButtonLink } from "@/components/motion/button";
 import { EASE_OUT, SPRING_PANEL } from "@/lib/ease";
+import { useHydratedReducedMotion } from "@/lib/hooks/use-hydrated-reduced-motion";
 import { cn } from "@/lib/utils";
 
 export type SimpleNavItem = {
@@ -61,7 +61,7 @@ export function NavbarSimple({
   scrollContainerRef,
   className,
 }: NavbarSimpleProps) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [internalActive, setInternalActive] = useState(activeId ?? items[0]?.id ?? "");
@@ -80,16 +80,16 @@ export function NavbarSimple({
   return (
     <header
       className={cn(
-        "pointer-events-none sticky top-0 z-50 w-full transition-[background-color,border-color,backdrop-filter] duration-300",
+        "pointer-events-none sticky top-0 z-50 w-full border-b transition-[background-color,border-color,backdrop-filter] duration-300",
         scrolled || mobileOpen
-          ? "border-border/55 bg-background/78 supports-[backdrop-filter]:bg-background/72 border-b backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent",
+          ? "border-border bg-background/88 supports-[backdrop-filter]:bg-background/78 backdrop-blur-xl"
+          : "border-border/60 bg-background/70 backdrop-blur-sm",
         className
       )}
     >
       <nav
         aria-label="Primary"
-        className="pointer-events-auto mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-5 px-4 sm:px-6"
+        className="pointer-events-auto mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-5 px-4 sm:px-6 lg:px-8"
       >
         <div className="flex min-w-0 items-center gap-7">
           <Link

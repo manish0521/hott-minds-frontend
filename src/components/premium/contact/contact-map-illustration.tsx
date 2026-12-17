@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { SPRING_BOUNCE } from "@/lib/ease";
+import { useHydratedReducedMotion } from "@/lib/hooks/use-hydrated-reduced-motion";
 
 /** City blocks as [x, y, width, height]. */
 const BLOCKS = [
@@ -25,7 +26,7 @@ const PIN = { x: 196, y: 108 };
  * drops onto the office with a soft pulse.
  */
 export function ContactMapIllustration({ className }: { className?: string }) {
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useHydratedReducedMotion();
 
   return (
     <svg

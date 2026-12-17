@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, type HTMLMotionProps, motion } from "motion/react";
 import {
   forwardRef,
   type MouseEvent,
@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { EASE_OUT, SPRING_PRESS } from "@/lib/ease";
+import { useHydratedReducedMotion } from "@/lib/hooks/use-hydrated-reduced-motion";
 import { useSound } from "@/lib/sound";
 import { pressSound } from "@/lib/sounds/press";
 import { cn } from "@/lib/utils";
@@ -45,16 +46,16 @@ export interface ButtonLinkProps extends Omit<HTMLMotionProps<"a">, "children"> 
 type Ripple = { id: number; x: number; y: number; size: number };
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-primary-foreground hover:bg-primary/90",
-  secondary: "border border-border bg-card text-foreground hover:border-border",
+  primary: "bg-primary text-primary-foreground hover:bg-blaze-hot",
+  secondary: "border border-border bg-card text-foreground hover:border-border-strong",
   ghost: "text-muted-foreground hover:text-foreground hover:bg-muted/60",
-  outline: "border border-border bg-transparent text-foreground hover:bg-muted/60",
+  outline: "border border-border-strong bg-transparent text-foreground hover:bg-muted/60",
 };
 
 const SIZE_CLASS: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-xs gap-1.5 rounded-full",
-  md: "h-10 px-5 text-sm gap-2 rounded-full",
-  lg: "h-12 px-6 text-base gap-2 rounded-full",
+  sm: "h-8 px-3.5 text-xs font-semibold gap-1.5 rounded-full",
+  md: "h-10 px-5 text-sm font-semibold gap-2 rounded-full",
+  lg: "h-12 px-6 text-base font-semibold gap-2 rounded-full",
   icon: "h-8 w-8 rounded-full",
 };
 
@@ -73,7 +74,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   },
   ref
 ) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
   const [ripples, setRipples] = useState<Ripple[]>([]);
   const nextId = useRef(0);
   const play = useSound(pressSound, { enabled: sound });
@@ -164,7 +165,7 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(functio
   { variant = "primary", size = "md", pressScale = 0.97, className, children, ...rest },
   ref
 ) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
 
   return (
     <motion.a

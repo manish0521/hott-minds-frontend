@@ -35,53 +35,58 @@ export default function PageIntro({
 }: PageIntroProps) {
   return (
     <section className={cn("border-b", className)}>
-      <div className="mx-auto max-w-7xl px-4 pt-6 pb-14 sm:px-6 lg:px-8 lg:pb-20">
+      <div className="mx-auto max-w-7xl px-4 pt-6 pb-12 sm:px-6 lg:px-8 lg:pb-16">
         <Breadcrumbs trail={trail} />
-        <div className="mt-10 grid items-center gap-12 lg:grid-cols-12">
-          <div className={image ? "lg:col-span-7" : "lg:col-span-10"}>
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 className="font-display mt-5 text-[clamp(3rem,7vw,6.25rem)] leading-[0.88] text-balance uppercase">
-              {title}
-            </h1>
-            <p className="text-foreground/80 mt-7 max-w-2xl text-lg leading-8 text-pretty">
-              {answer}
-            </p>
-            {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
+        <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
+          <div
+            className={cn(
+              "flex flex-col justify-between",
+              image ? "lg:col-span-7" : "lg:col-span-10"
+            )}
+          >
+            <div>
+              <Eyebrow>{eyebrow}</Eyebrow>
+              <h1 className="font-display mt-4 text-[clamp(2.75rem,5vw,4.75rem)] leading-[0.9] text-balance uppercase">
+                {title}
+              </h1>
+              <p className="text-foreground/80 mt-6 max-w-2xl text-base leading-7 text-pretty sm:text-lg sm:leading-8">
+                {answer}
+              </p>
+              {actions ? (
+                <div className="mt-7 flex flex-wrap items-center gap-3">{actions}</div>
+              ) : null}
+            </div>
             {facts ? (
-              <dl className="mt-10 grid max-w-xl grid-cols-3 border-t">
+              <dl className="border-border mt-10 grid max-w-xl grid-cols-3 border-t pt-5">
                 {facts.map((fact) => (
                   <div
                     key={fact.label}
-                    className="flex flex-col-reverse border-r py-4 pr-3 last:border-r-0 [&:not(:first-child)]:pl-4"
+                    className="border-border flex flex-col-reverse border-r pr-3 last:border-r-0 [&:not(:first-child)]:pl-4"
                   >
                     <dt className="text-muted-foreground mt-1 text-xs">{fact.label}</dt>
-                    <dd className="font-display text-2xl tabular-nums sm:text-3xl">{fact.value}</dd>
+                    <dd className="font-display text-2xl leading-none tabular-nums sm:text-3xl">
+                      {fact.value}
+                    </dd>
                   </div>
                 ))}
               </dl>
             ) : null}
           </div>
           {image ? (
-            <figure className="mx-auto w-full max-w-md lg:col-span-5">
-              {/* The offset block frames only the photo, so a caption below stays clear of it. */}
-              <div className="relative">
-                <div
-                  aria-hidden
-                  className="bg-primary absolute inset-0 translate-x-3 translate-y-3 rounded-[1.75rem]"
+            <figure className="bg-card border-border-strong mx-auto flex w-full max-w-md flex-col overflow-hidden rounded-2xl border p-2.5 lg:col-span-5 lg:max-w-none">
+              <div className="bg-paper relative aspect-square w-full overflow-hidden rounded-xl lg:aspect-auto lg:min-h-80 lg:flex-1">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="(min-width: 1024px) 28rem, 90vw"
+                  className="object-cover"
                 />
-                <div className="border-foreground relative aspect-square overflow-hidden rounded-[1.75rem] border-2 bg-white">
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 28rem, 90vw"
-                    className="object-cover"
-                  />
-                </div>
               </div>
               {image.caption ? (
-                <figcaption className="text-muted-foreground mt-6 text-xs">
+                <figcaption className="text-muted-foreground px-2 pt-3 pb-1 text-xs leading-5">
                   {image.caption}
                 </figcaption>
               ) : null}

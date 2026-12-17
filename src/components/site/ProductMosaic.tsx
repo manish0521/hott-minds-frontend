@@ -24,7 +24,7 @@ export default function ProductMosaic({
   const Heading = headingLevel;
 
   return (
-    <ul className={cn("grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4", className)}>
+    <ul className={cn("grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4", className)}>
       {products.map((product, index) => {
         const isFeature = featureFirst && index === 0;
         const image = product.images[0];
@@ -36,8 +36,8 @@ export default function ProductMosaic({
             >
               <div
                 className={cn(
-                  "relative overflow-hidden bg-white",
-                  isFeature ? "aspect-square lg:aspect-auto lg:flex-1" : "aspect-square"
+                  "bg-paper relative overflow-hidden",
+                  isFeature ? "aspect-square lg:aspect-auto lg:min-h-80 lg:flex-1" : "aspect-square"
                 )}
               >
                 <Image
@@ -46,36 +46,40 @@ export default function ProductMosaic({
                   fill
                   sizes={
                     isFeature
-                      ? "(min-width: 1024px) 40rem, 100vw"
-                      : "(min-width: 1024px) 20rem, 50vw"
+                      ? "(min-width: 1024px) 38rem, 100vw"
+                      : "(min-width: 1024px) 19rem, 50vw"
                   }
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
                 />
                 {product.badge ? (
-                  <span className="bg-ink text-bone absolute top-3 left-3 rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold tracking-wider uppercase">
+                  <span className="bg-ink/92 text-bone absolute top-3 left-3 rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold tracking-wider uppercase backdrop-blur-xs">
                     {product.badge}
                   </span>
                 ) : null}
               </div>
-              <div className="flex items-end justify-between gap-3 p-4">
+              <div className="border-border/70 flex items-end justify-between gap-3 border-t p-4 sm:p-5">
                 <div className="min-w-0">
                   <Heading
                     className={cn(
-                      "font-display leading-none uppercase",
-                      isFeature ? "text-3xl sm:text-4xl" : "text-lg sm:text-xl"
+                      "font-display leading-[0.95] uppercase",
+                      isFeature ? "text-2xl sm:text-4xl" : "text-lg sm:text-xl"
                     )}
                   >
                     {product.shortName}
                   </Heading>
-                  <p className="text-muted-foreground mt-1.5 text-sm">
-                    <span className="text-highlight font-semibold">{product.price}</span>
+                  <p className="text-muted-foreground mt-1.5 text-xs sm:text-sm">
+                    <span className="text-highlight font-semibold tabular-nums">
+                      {product.price}
+                    </span>
                     {product.youthPrice ? ` adult · ${product.youthPrice} youth` : null}
                   </p>
                 </div>
-                <ArrowUpRight
+                <span
                   aria-hidden
-                  className="text-muted-foreground group-hover:text-foreground size-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
+                  className="border-border text-muted-foreground group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground grid size-8 shrink-0 place-items-center rounded-full border transition-colors sm:size-9"
+                >
+                  <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
               </div>
             </Link>
           </li>

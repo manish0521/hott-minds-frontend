@@ -21,8 +21,8 @@ export default function SiteHeader() {
           alt=""
           width={29}
           height={30}
-          priority
-          className="size-7.5"
+          loading="eager"
+          className="h-7.5 w-auto"
         />
       }
       items={NAV_ITEMS}
