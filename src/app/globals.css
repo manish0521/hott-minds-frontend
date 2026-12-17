@@ -1,126 +1,151 @@
 @import "tailwindcss";
 
+/*
+ * Heat Press Editorial — light bone canvas, dark ink bands, and blaze orange kept for prices
+ * and actions. Token names follow shadcn/beUI, so the installed beUI blocks pick up the brand.
+ * Put `.dark` on a section to turn it into an ink band.
+ */
 :root {
-  /* Core Palette — SECTION 01 */
-  --ink-black: #141210;
-  --blaze-orange: #ff5c1a;
+  /* Brand palette */
+  --ink: #141210;
+  --ink-2: #1e1c1a;
+  --ink-3: #2a2623;
+  --line-dark: #2e2a27;
+  --blaze: #ff5c1a;
+  --blaze-hot: #ff7538;
+  /* Orange text on bone or bone-2 (4.7:1 or more). Raw blaze is for fills and dark bands only. */
+  --blaze-deep: #b93a0b;
   --bone: #faf6ef;
+  --bone-2: #f0e9dd;
+  --paper: #fffcf7;
+  --stone: #5f574f;
+  --line: #e3d8c9;
 
   /* Semantic tokens */
   --background: var(--bone);
-  --foreground: var(--ink-black);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--blaze);
+  /* Ink on blaze is 6:1; white on blaze fails for small text. */
+  --primary-foreground: var(--ink);
+  --secondary: var(--bone-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--bone-2);
+  --muted-foreground: var(--stone);
+  --accent: var(--blaze);
+  --accent-foreground: var(--ink);
+  --destructive: #b42318;
+  --border: var(--line);
+  --border-strong: #cdbfae;
+  --input: var(--line);
+  --ring: var(--blaze-deep);
+  /* Readable orange for prices and eyebrows on the current surface */
+  --highlight: var(--blaze-deep);
+  --success: #1f7a4d;
+  --warning: #9a6700;
 
-  /* Sticky <Header> height: 28px top banner + 80px nav row + 1px border */
-  --header-height: 109px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Sticky site header height (navbar row) */
+  --header-height: 4rem;
 }
+
+.dark {
+  --background: var(--ink);
+  --foreground: var(--bone);
+  --card: var(--ink-2);
+  --card-foreground: var(--bone);
+  --popover: var(--ink-2);
+  --popover-foreground: var(--bone);
+  --secondary: var(--ink-3);
+  --secondary-foreground: var(--bone);
+  --muted: var(--ink-3);
+  --muted-foreground: #b3a99c;
+  --destructive: #f97066;
+  --border: var(--line-dark);
+  --border-strong: #4a443e;
+  --input: var(--line-dark);
+  --ring: var(--blaze);
+  --highlight: var(--blaze);
+  color-scheme: dark;
+}
+
+/* `dark:` follows `.dark` sections, not the visitor's OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Viewports tall enough for the larger hero headline */
 @custom-variant tall (@media (min-height: 56.25rem));
 
 @theme inline {
-  /* Tailwind v4 — brand palette as bg-*, text-*, border-* */
-  --color-ink: var(--ink-black);
-  --color-blaze: var(--blaze-orange);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  /* Brand palette as bg-*, text-*, border-* */
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-blaze: var(--blaze);
+  --color-blaze-hot: var(--blaze-hot);
+  --color-blaze-deep: var(--blaze-deep);
   --color-bone: var(--bone);
+  --color-bone-2: var(--bone-2);
+  --color-paper: var(--paper);
+  --color-stone: var(--stone);
+  --color-line: var(--line);
+  --color-line-dark: var(--line-dark);
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-anton), Impact, sans-serif;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-full: 9999px;
 }
 
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-  100% {
-    transform: translateX(-50%);
+
+  html {
+    @apply font-sans;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
   }
-}
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 28s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-/* Radix UI Dialog Animations */
-@keyframes overlayShow {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-@keyframes overlayHide {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes contentShow {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes contentHide {
-  from {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: scale(0.95) translateY(10px);
-  }
-}
-
-.dialog-overlay[data-state="open"] {
-  animation: overlayShow 200ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.dialog-overlay[data-state="closed"] {
-  animation: overlayHide 150ms ease-in;
-}
-
-.dialog-content[data-state="open"] {
-  animation: contentShow 250ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.dialog-content[data-state="closed"] {
-  animation: contentHide 150ms ease-in;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-}
-
-/* Display font rules (Anton) — prevent browser faux-bold and maintain clean letterforms */
+/* Display font (Anton): no faux bold, clean letterforms */
 .font-display {
   font-family: var(--font-display);
   font-weight: 400;
   font-synthesis: none;
+  letter-spacing: 0.005em;
 }
 
-/* Application-wide pointer cursor for buttons, links, and clickables */
+/* Pointer cursor for everything clickable */
 button,
 [role="button"],
 a,
@@ -135,37 +160,62 @@ label[for] {
   cursor: pointer;
 }
 
-/* Prevent glowing browser default blue outlines */
 button:focus,
 a:focus {
   outline: none;
 }
 
 button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--blaze-orange);
-  outline-offset: 2px;
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
-/* FAQ accordion — animates native <details> open/close where the browser supports it */
-.faq-item {
-  interpolate-size: allow-keywords;
+/* Ticker — content is rendered twice, so -50% is one seamless loop */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
-.faq-item::details-content {
-  height: 0;
-  overflow: clip;
-  transition:
-    height 300ms ease,
-    content-visibility 300ms allow-discrete;
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
 }
 
-.faq-item[open]::details-content {
-  height: auto;
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .faq-item::details-content {
-    transition: none;
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Halftone dots used as print texture on ink bands */
+@utility halftone {
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+@utility scrollbar-hide {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility press {
+  transition: transform 120ms var(--ease-out);
+
+  &:active {
+    transform: scale(0.97);
   }
 }

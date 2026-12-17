@@ -3,9 +3,9 @@ import { Inter, Anton } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import SiteFooter from "@/components/site/SiteFooter";
+import SiteHeader from "@/components/site/SiteHeader";
 import { COMPANY } from "@/constants/company";
 import { PAGES, SITE } from "@/constants/site";
 import { siteJsonLd } from "@/lib/structured-data";
@@ -96,12 +96,20 @@ export default function RootLayout({
     >
       <body
         suppressHydrationWarning
-        className="bg-bone text-ink selection:bg-blaze flex min-h-full flex-col font-sans selection:text-white"
+        className="selection:bg-blaze selection:text-ink flex min-h-full flex-col font-sans"
       >
+        <a
+          href="#main"
+          className="bg-primary text-primary-foreground sr-only z-[60] rounded-full px-4 py-2 font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to content
+        </a>
         <JsonLd data={siteJsonLd()} />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <SiteHeader />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
         <Analytics />
         <SpeedInsights />
       </body>

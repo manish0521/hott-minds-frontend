@@ -34,24 +34,46 @@ export interface PageSeo {
   description: string;
 }
 
+const { city } = COMPANY.contacts.location;
+const { adultTee, youthTee, cateringCakePromoThreshold } = COMPANY.pricing;
+
 export const PAGES = {
   home: {
     path: "/",
-    name: "Custom Apparel",
-    title: `Custom DTF Shirts, Hoodies & Caps in ${COMPANY.contacts.location.city} | ${COMPANY.name}`,
-    description: `Custom DTF printing in ${COMPANY.contacts.location.city} on tees, hoodies, caps & mugs. Adult tees ${COMPANY.pricing.adultTee}, youth ${COMPANY.pricing.youthTee}. No minimums, 24-hour proofs, ships nationwide.`,
+    name: "Home",
+    title: `${COMPANY.name} ${city}: Custom DTF Apparel & Party Catering`,
+    description: `${city} small business with two services: custom DTF shirts, hoodies, caps & mugs (adult tees ${adultTee}), and party catering with hot pans & homemade cakes.`,
   },
-  services: {
-    path: "/services",
-    name: "Catering & Cakes",
-    title: `${COMPANY.contacts.location.city} Party Catering, Pound Cakes & Rum Cakes | ${COMPANY.name}`,
-    description: `${COMPANY.contacts.location.city} party catering: BBQ chicken, ribs, mac & cheese pans, homemade pound cakes & rum infusion cakes. Free pound cake on orders over ${COMPANY.pricing.cateringCakePromoThreshold}.`,
+  apparel: {
+    path: "/apparel",
+    name: "Custom Apparel",
+    title: `Custom DTF Shirts, Hoodies & Caps in ${city} | ${COMPANY.name}`,
+    description: `Custom DTF printing in ${city} on tees, hoodies, caps & mugs. Adult tees ${adultTee}, youth ${youthTee}. No minimums, 24-hour proofs, ships nationwide.`,
+  },
+  dtfGuide: {
+    path: "/apparel/dtf-printing",
+    name: "DTF Printing Guide",
+    title: `What Is DTF Printing? DTF vs. Screen Printing | ${COMPANY.name}`,
+    description:
+      "DTF (direct-to-film) printing explained: how it works, how it compares with screen printing and vinyl, how to prepare artwork, and how to care for prints.",
+  },
+  catering: {
+    path: "/catering",
+    name: "Catering",
+    title: `${city} Party Catering, BBQ Pans & Cakes | ${COMPANY.name}`,
+    description: `${city} party catering: BBQ chicken, ribs, mac & cheese and sides by the half or full pan, plus homemade cakes. Free pound cake over ${cateringCakePromoThreshold}.`,
+  },
+  cakes: {
+    path: "/catering/cakes",
+    name: "Cakes",
+    title: `Pound Cakes & Rum Infusion Cakes in ${city} | ${COMPANY.name}`,
+    description: `Homemade bundt cakes in ${city}: lemon, vanilla bean, butter and sweet potato pound cakes, plus Hennessy, coffee and mocha rum infusion cakes.`,
   },
   contact: {
     path: "/contact",
     name: "Contact",
-    title: `Text or Call to Order: Custom Shirts & Event Catering | ${COMPANY.name}`,
-    description: `Order custom DTF apparel or event catering in ${COMPANY.contacts.location.city} by text or phone. Text or call ${COMPANY.contacts.phone.display} — we reply within 24 hours.`,
+    title: `Order Custom Shirts or Catering by Text | ${COMPANY.name}`,
+    description: `Order custom DTF apparel or party catering in ${city}. Text or call ${COMPANY.contacts.phone.display}, or send a message. We reply within 24 hours.`,
   },
 } as const satisfies Record<string, PageSeo>;
 

@@ -35,6 +35,26 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
+## Pages
+
+The two services have separate sections on the home page and separate pages.
+
+| Route                     | Page                                                     |
+| ------------------------- | -------------------------------------------------------- |
+| `/`                       | Home: apparel section, catering section, FAQ             |
+| `/apparel`                | Designs by Hott Minds: prices, products, how to order    |
+| `/apparel/[slug]`         | One page for each product in `src/constants/products.ts` |
+| `/apparel/dtf-printing`   | DTF printing guide                                       |
+| `/catering`               | Hott Meals Instantly: menu, pan size guide, free cake    |
+| `/catering/cakes`         | Pound cakes and rum infusion cakes                       |
+| `/contact`                | Contact form and FAQ                                     |
+| `/services` → `/catering` | Permanent redirect in `next.config.ts`                   |
+
+Page sections come from beUI Pro blocks in `src/components/premium/` (adapted to the brand) and the
+site components in `src/components/site/`. The beUI motion primitives in `src/components/motion/`
+and two beUI helpers are kept as installed, so `eslint.config.mjs` turns off three React Compiler
+lint rules for those files only.
+
 ## SEO
 
 Metadata, structured data, and crawler files are generated from the constants in `src/constants/`

@@ -74,3 +74,38 @@ export const SAVORY_FEASTS: SavoryFeastItem[] = [
     serves: "By the dozen / Pan",
   },
 ];
+
+/** Guests served per pan of one dish. */
+export const PAN_SIZES = {
+  half: { min: 10, max: 12 },
+  full: { min: 20, max: 25 },
+} as const;
+
+export interface PanGuideRow {
+  guests: number;
+  fullPans: string;
+  halfPans: string;
+}
+
+function pansNeeded(guests: number, size: { min: number; max: number }): string {
+  const fewest = Math.ceil(guests / size.max);
+  const most = Math.ceil(guests / size.min);
+  return fewest === most ? `${fewest}` : `${fewest}–${most}`;
+}
+
+/** Pans of each dish for common party sizes, derived from PAN_SIZES. */
+export const PAN_GUIDE: PanGuideRow[] = [12, 25, 50, 75, 100].map((guests) => ({
+  guests,
+  fullPans: pansNeeded(guests, PAN_SIZES.full),
+  halfPans: pansNeeded(guests, PAN_SIZES.half),
+}));
+
+/** Events we cater, as listed in the catering copy and FAQs. */
+export const CATERED_EVENTS = [
+  "Birthdays",
+  "Family reunions",
+  "Graduations",
+  "Repasts",
+  "Parties",
+  "Corporate gatherings",
+] as const;
